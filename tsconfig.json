@@ -1,8 +1,13 @@
 {
   "compilerOptions": {
-    "target": "ES2023", "module": "NodeNext", "strict": true,
-    "allowImportingTsExtensions": true, "noEmit": true, "types": ["node"],
-    "skipLibCheck": true, "erasableSyntaxOnly": true
+    "target": "ES2023",
+    "module": "NodeNext",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true
   },
   "include": ["src", "tests"]
 }
