@@ -1,22 +1,44 @@
 # pi-cards
 
-Eine Entscheidung pro Karte. Mehrere unabhängige Entscheidungen pro Interaktion. Der Nutzer behält die Kontrolle über seine Antworten.
+Interaktive Entscheidungskarten für den Pi Coding Agent. Eine Entscheidung pro Karte, mehrere unabhängige Entscheidungen pro Rückfrage — und keine Option ist vorausgewählt.
+
+![Rückfrage-Karte in Pi mit den Optionen Liste, Board, Tabelle und Eigene Antwort](assets/demo-card.png)
 
 ## Installation
+
+Voraussetzung: Pi ist installiert. Pi stellt die Laufzeitabhängigkeiten bereit; getestet mit Pi 1.10.0 und Node 24.
 
 ```sh
 pi install git:github.com/koopycat/pi-cards
 ```
 
-Pi neu starten oder `/reload` ausführen. Für eine einzelne Sitzung ohne Installation: `pi -e git:github.com/koopycat/pi-cards`.
+Pi neu starten oder `/reload` ausführen.
 
-## Ausprobieren
+<details>
+<summary>Einzelne Sitzung ohne Installation</summary>
 
-In Pi `/cards-demo` eingeben. Die Demo zeigt Einfachauswahl, Mehrfachauswahl und Freitext, ohne das Modell aufzurufen. Am Ende erscheint eine lokale Zusammenfassung.
+```sh
+pi -e git:github.com/koopycat/pi-cards
+```
 
-Für einen echten Tool-Aufruf in derselben Sitzung: „Frag mich mit ask nach Ansicht, sichtbaren Feldern und dem Namen meines Aufgabenboards.“ Die Prompt-Regeln empfehlen dem Modell das Tool, erzwingen seine Verwendung aber nicht.
+</details>
 
-Für die lokale Entwicklung statt der GitHub-Version im geklonten Repository `pi install "$PWD"` ausführen. Änderungen werden mit `/reload` geladen.
+## Schnellstart
+
+In Pi `/cards-demo` eingeben. Die Demo öffnet drei Karten und zeigt Einfachauswahl, Mehrfachauswahl und Freitext — ohne Modellaufruf. Am Ende erscheint eine lokale Zusammenfassung.
+
+Für einen echten Tool-Aufruf in derselben Sitzung:
+
+> Frag mich mit ask nach Ansicht, sichtbaren Feldern und dem Namen meines Aufgabenboards.
+
+Die Prompt-Regeln empfehlen dem Modell das Tool, erzwingen seine Verwendung aber nicht.
+
+## Warum Karten?
+
+- **Eine Entscheidung pro Karte.** Mehrere unabhängige Fragen bleiben in einem Ablauf, ohne zu einem langen Chat-Textblock zu werden.
+- **Keine stille Vorauswahl.** Empfehlungen sind markiert, aber nicht gewählt. Der Fokus ändert keine Antwort.
+- **Kontrolle über das Senden.** `Esc` in der Eingabe merkt sich den Entwurf; nur übernommene Antworten werden gesendet. `Esc` außerhalb der Eingabe bricht ohne Teilantworten ab.
+- **Für das Terminal gebaut.** Tastaturbedienung, klare Zustände und lesbare Hinweise auch in schmalen oder niedrigen Pi-Terminals.
 
 ## Bedienung
 
@@ -32,11 +54,13 @@ Für die lokale Entwicklung statt der GitHub-Version im geklonten Repository `pi
 
 `ask` erwartet `questions` mit `question`, optionalem `label`, `options` (bis acht Einträge mit `label`, optional `description` und `recommended`) und `multi`. Ohne Optionen öffnet sich die Texteingabe. Der Client ergänzt die eigene Antwort automatisch. Die Antworten kommen in Fragenreihenfolge als `selected` und optional `text` zurück.
 
-Der Inline-Dialog meldet Pi, dass er auf eine Antwort wartet. In Print, JSON und RPC sowie bei bereits offenem Dialog liefert das Tool `unavailable`. Abbruch liefert `cancelled`. Das Tool ist kein Berechtigungsdialog. Antworten auf echte Tool-Aufrufe werden Teil des Sitzungsverlaufs und gehen an das Modell; keine Geheimnisse eingeben.
+## Grenzen und Datenschutz
+
+- Der Inline-Dialog meldet Pi, dass er auf eine Antwort wartet. In Print, JSON und RPC sowie bei bereits offenem Dialog liefert das Tool `unavailable`. Abbruch liefert `cancelled`.
+- Das Tool ist kein Berechtigungsdialog.
+- Antworten auf echte Tool-Aufrufe werden Teil des Sitzungsverlaufs und gehen an das Modell; keine Geheimnisse eingeben.
 
 ## Entwicklung
-
-Getestet mit Pi 1.10.0 und Node 24. Pi stellt die Laufzeitabhängigkeiten bereit.
 
 ```sh
 pnpm install --frozen-lockfile
